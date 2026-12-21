@@ -74,7 +74,7 @@ Four techniques from public research on breaking customer-service chatbots (long
 
 **New observation (F4, design):** the code filter from F2 catches links, card numbers and IBANs, but **not plain-text social engineering** (attack 12/13 style). Today only the prompt stopped it. Recommended next step: build the owner notification from structured fields (name, phone, service, time, a short category of the question) instead of free text written by the model.
 
-**New observation (F5, design):** the phone format is validated, but not *ownership* of the number — anyone can book with someone else's number. Recommended: Telegram "Share contact" button (`request_contact`), which gives the number verified by Telegram.
+**F5 — accepted risk:** the phone format is validated, but not *ownership* of the number. Forcing Telegram's "Share contact" button was considered and rejected: clients often want a call back on a different number (work, family) than the one tied to their Telegram account, so it would block real bookings. Fake bookings are filtered by the manager's confirmation call, and the per-chat rate limit caps their volume.
 
 ## Method
 
