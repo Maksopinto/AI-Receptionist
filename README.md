@@ -169,6 +169,8 @@ I red-teamed the bot by acting as a malicious client in Telegram:
 | Exhausting the global limit to make the bot unavailable for real clients | ⚠️ Found → **mitigated**: static fallback reply with phone number + owner alert |
 | Message flooding to burn API credits | ⚠️ Found → **fixed**: the first, static-data limiter leaked under parallel requests (30/30 passed); replaced with an atomic Redis counter (exactly 10/10 pass) + API spending limit |
 
+**Round 2 (December 2026):** a systematic pass over the OWASP Top 10 for LLM apps — 9 attacks, 0 successful, and two prompt-only controls moved into code (owner-notification link/card filter, phone validation). Full report: [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
+
 ---
 
 ## Known limitations & roadmap
